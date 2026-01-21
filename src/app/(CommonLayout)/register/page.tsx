@@ -1,9 +1,11 @@
-const RegisterPage = () => {
+import { RegisterForm } from "@/components/Pages/Register/register-form";
+
+export default function Page() {
   return (
-    <div>
-      <h2>This is register page</h2>
+    <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
+      <div className="w-full max-w-sm">
+        <RegisterForm />
+      </div>
     </div>
   );
-};
-
-export default RegisterPage;
+}

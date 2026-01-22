@@ -46,11 +46,6 @@ export const blogService = {
 
       const data = await res.json();
 
-      // This is an example
-      //   if(data.success) {
-      //     return
-      //   }
-
       return { data: data, error: null };
     } catch (err) {
       return { data: null, error: { message: "Something Went Wrong" } };

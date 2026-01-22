@@ -1,17 +1,18 @@
 import { Button } from "@/components/ui/button";
-import { cookies } from "next/headers";
+import { blogService } from "@/serrvices/blog.service";
 
 export default async function Home() {
-  const cookieStore = await cookies();
-  console.log(cookieStore);
-
-  const res = await fetch("http://localhost:5000/api/auth/get-session", {
-    headers: {
-      Cookie: cookieStore.toString(),
+  const { data } = await blogService.getBlogPosts(
+    {
+      isFeatured: false,
     },
-    cache: "no-store",
-  });
-  console.log(await res.json());
+    {
+      cache: "no-store",
+    },
+  );
+
+  console.log(data);
+
   return (
     <div>
       <Button>Click here</Button>

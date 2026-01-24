@@ -5,17 +5,20 @@ import { blogService } from "@/serrvices/blog.service";
 const HistoryPage = async ({
   searchParams,
 }: {
-  searchParams: Promise<{ page: string }>;
+  searchParams: Promise<{ page: string; limit: string }>;
 }) => {
-  const { page } = await searchParams;
+  const { page, limit } = await searchParams;
 
   const response = await blogService.getBlogPosts({
     page,
+    limit,
   });
+
+  console.log(limit);
 
   const posts = response.data?.data || [];
   const pagination = response.data?.pagination || {
-    limit: 10,
+    limit: 2,
     page: 1,
     total: 0,
     totalPages: 1,
